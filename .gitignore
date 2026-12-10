@@ -1,0 +1,22 @@
+# Terraform state and local working files (state can contain secrets)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+*.tfvars
+override.tf
+override.tf.json
+
+# Credentials that must never be committed
+*.pem
+*.key
+*-key.json
+credentials*.json
+.env
+
+# Mac and editor noise
+.DS_Store
+.vscode/
+.idea/
