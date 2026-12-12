@@ -14,3 +14,14 @@ variable "environment" {
   description = "Environment name, used in resource names"
   default     = "dev"
 }
+
+variable "zone" {
+  description = "Zone for the zonal GKE cluster"
+  type        = string
+  default     = "asia-south1-a"
+}
+
+variable "my_ip_cidr" {
+  description = "Your public IPv4 as a /32, allowed to reach the Kubernetes API"
+  type        = string
+}
