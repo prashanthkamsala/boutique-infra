@@ -27,3 +27,14 @@ module "gke" {
     }
   ]
 }
+
+module "artifact_registry" {
+  source = "../../modules/artifact-registry"
+
+  project_id = var.project_id
+  location   = var.region
+
+  writer_members = [
+    "serviceAccount:github-ci-sa@${var.project_id}.iam.gserviceaccount.com",
+  ]
+}
