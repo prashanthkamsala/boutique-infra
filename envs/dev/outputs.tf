@@ -11,3 +11,8 @@ output "artifact_registry_url" {
   description = "Prefix for image names pushed by CI"
   value       = module.artifact_registry.repository_url
 }
+
+output "sonarqube_url" {
+  description = "SonarQube UI and the SONAR_HOST_URL for CI"
+  value       = module.sonarqube.sonarqube_url
+}

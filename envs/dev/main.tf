@@ -38,3 +38,19 @@ module "artifact_registry" {
     "serviceAccount:github-ci-sa@${var.project_id}.iam.gserviceaccount.com",
   ]
 }
+
+module "sonarqube" {
+  source = "../../modules/sonarqube-vm"
+
+  project_id  = var.project_id
+  name_prefix = local.name_prefix
+  region      = var.region
+  zone        = var.zone
+
+  network_id = module.network.network_id
+  subnet_id  = module.network.subnet_id
+
+  # LAB ONLY: GitHub-hosted runners come from changing IPs, so port 9000 is open to the internet.
+  # Production would use self-hosted runners and an allow-list, or put SonarQube behind a VPN or load balancer.
+  allowed_cidrs = ["0.0.0.0/0"]
+}
