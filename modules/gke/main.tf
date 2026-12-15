@@ -127,4 +127,9 @@ resource "google_container_cluster" "this" {
   release_channel {
     channel = "REGULAR"
   }
+
+  # Managed Gateway API controller (replaces the retired ingress-nginx).
+  gateway_api_config {
+    channel = "CHANNEL_STANDARD"
+  }
 }
