@@ -54,3 +54,11 @@ module "sonarqube" {
   # Production would use self-hosted runners and an allow-list, or put SonarQube behind a VPN or load balancer.
   allowed_cidrs = ["0.0.0.0/0"]
 }
+
+module "github_wif" {
+  source = "../../modules/github-wif"
+
+  project_id               = var.project_id
+  github_repository        = "prashanthkamsala/boutique-app"
+  ci_service_account_email = "github-ci-sa@${var.project_id}.iam.gserviceaccount.com"
+}
