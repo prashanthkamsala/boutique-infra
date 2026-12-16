@@ -16,3 +16,8 @@ output "sonarqube_url" {
   description = "SonarQube UI and the SONAR_HOST_URL for CI"
   value       = module.sonarqube.sonarqube_url
 }
+
+output "workload_identity_provider" {
+  description = "Value for the google-github-actions/auth step in CI"
+  value       = module.github_wif.workload_identity_provider
+}
